@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Minha Loja</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    text-align: center;
+    color: white;
+}
+
+.box {
+    background: white;
+    padding: 25px;
+    margin: 80px auto;
+    width: 320px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    color: black;
+}
+
+button {
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 15px;
+    width: 100%;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1ebe5d;
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<img src="https://i.imgur.com/GcA7bOt.jpeg" style="width:100%; border-radius:12px; margin-bottom:15px;">
+
+<h2 style="font-size:22px; margin-bottom:5px;">
+🔥 Performance e Estilo em Alta
+</h2>
+
+<p style="font-size:13px; color:gray;">
+📍 Loja física • Retirada no local • 🚚 Entrega disponível
+</p>
+
+<p style="font-size:14px; color:gray;">
+De <span style="text-decoration: line-through;">R$ 75,00</span>
+</p>
+
+<p style="font-size:30px; font-weight:bold; color:#25D366; margin:5px 0;">
+Por R$ 50,00
+</p>
+
+<p id="contador" style="font-size:15px; color:red; font-weight:bold; margin-bottom:15px;">
+⏳ Oferta válida até hoje
+</p>
+
+<p style="font-size:14px; line-height:1.5;">
+Tecido respirável, ajuste perfeito e ideal para academia, corrida e dia a dia
+</p>
+
+<p style="font-size:14px; margin-bottom:20px;">
+✔️ Não esquenta<br>
+✔️ Secagem rápida<br>
+✔️ Ajuste no corpo
+</p>
+
+<button onclick="comprar()" style="font-weight:bold; font-size:18px;">
+💬 Falar no WhatsApp
+</button>
+
+</div>
+
+<script>
+
+function comprar() {
+    let numero = "5598984291079";
+    let mensagem = "Olá! Vi o produto e gostaria de saber mais. Vocês fazem entrega ou posso retirar na loja?";
+    let link = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensagem);
+    window.open(link, "_blank");
+}
+
+// CONTADOR REAL (ATÉ MEIA-NOITE)
+function atualizarContador() {
+    let agora = new Date();
+
+    let meiaNoite = new Date();
+    meiaNoite.setHours(23, 59, 59, 999);
+
+    let diferenca = meiaNoite - agora;
+
+    let horas = Math.floor(diferenca / (1000 * 60 * 60));
+    let minutos = Math.floor((diferenca / (1000 * 60)) % 60);
+    let segundos = Math.floor((diferenca / 1000) % 60);
+
+    document.getElementById("contador").innerText =
+        "⏳ Oferta do dia termina em: " +
+        horas + "h " + minutos + "m " + segundos + "s";
+}
+
+setInterval(atualizarContador, 1000);
+atualizarContador();
+
+</script>
+
+</body>
+</html>
