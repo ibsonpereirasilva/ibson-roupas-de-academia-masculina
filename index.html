@@ -2,117 +2,254 @@
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
-<title>Minha Loja</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loja Masculina</title>
 
 <style>
-body {
-    font-family: Arial;
-    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-    text-align: center;
-    color: white;
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+
+body{background:#0f2027}
+
+/* GRID */
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:12px;
+    padding:12px;
 }
 
-.box {
-    background: white;
-    padding: 25px;
-    margin: 80px auto;
-    width: 320px;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    color: black;
+/* CARD */
+.card{
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    height:100%;
 }
 
-button {
-    background: #25D366;
-    color: white;
-    border: none;
-    padding: 15px;
-    width: 100%;
-    font-size: 16px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: 0.3s;
+/* PROMOÇÃO */
+.badge{
+    position:absolute;
+    top:8px;
+    left:8px;
+    background:red;
+    color:#fff;
+    font-size:12px;
+    padding:4px 6px;
+    border-radius:6px;
 }
 
-button:hover {
-    background: #1ebe5d;
-    transform: scale(1.05);
+/* IMAGEM */
+.img-box{
+    height:200px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#f5f5f5;
+    padding:8px;
+    cursor:pointer;
+}
+
+.img-box img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+}
+
+/* NOME (PADRONIZADO) */
+.name{
+    text-align:center;
+    font-weight:bold;
+    padding:6px;
+    min-height:42px; /* CORREÇÃO PRINCIPAL */
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* PREÇO */
+.price{
+    text-align:center;
+    padding:6px;
+    min-height:50px;
+}
+.old{color:red;text-decoration:line-through;font-size:12px}
+.new{color:#00a650;font-weight:bold}
+
+/* OPÇÕES */
+.options{
+    display:flex;
+    gap:5px;
+    padding:6px;
+}
+
+select,input{
+    flex:1;
+    padding:5px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+/* BOTÃO PERFEITO */
+.btn{
+    width:100%;
+    border:none;
+    background:#00c853;
+    color:#fff;
+    padding:10px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:auto;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal img{
+    max-width:90%;
+    max-height:90%;
 }
 </style>
 </head>
 
 <body>
 
-<div class="box">
+<div class="container">
 
-<img src="https://i.imgur.com/GcA7bOt.jpeg" style="width:100%; border-radius:12px; margin-bottom:15px;">
+<!-- PRODUTO 1 -->
+<div class="card">
+<div class="badge">🔥 PROMOÇÃO</div>
+<div class="img-box" onclick="abrirImagem(this)">
+<img src="https://i.ibb.co/gZzYvbBT/Whats-App-Image-2026-04-18-at-23-59-21.jpg">
+</div>
+<div class="name">Camisa Compressão Caveira</div>
+<div class="price"><span class="old">R$140</span><br><span class="new">R$60</span></div>
+<div class="options">
+<select id="t1"><option value="">Tam</option><option>P</option><option>M</option><option>G</option></select>
+<input type="number" id="q1" placeholder="Qtd" min="1">
+</div>
+<button class="btn" onclick="comprar('Camisa Compressão Caveira R$60','t1','q1')">Comprar</button>
+</div>
 
-<h2 style="font-size:22px; margin-bottom:5px;">
-🔥 Performance e Estilo em Alta
-</h2>
+<!-- PRODUTO 2 -->
+<div class="card">
+<div class="badge">🔥 PROMOÇÃO</div>
+<div class="img-box" onclick="abrirImagem(this)">
+<img src="https://i.ibb.co/jPMs2GZ2/camisa-compress-o-89-reais.png">
+</div>
+<div class="name">Conjunto Compressão 3EST</div>
+<div class="price"><span class="old">R$145</span><br><span class="new">R$89</span></div>
+<div class="options">
+<select id="t2"><option value="">Tam</option><option>P</option><option>M</option><option>G</option></select>
+<input type="number" id="q2" placeholder="Qtd" min="1">
+</div>
+<button class="btn" onclick="comprar('Conjunto 3EST R$89','t2','q2')">Comprar</button>
+</div>
 
-<p style="font-size:13px; color:gray;">
-📍 Loja física • Retirada no local • 🚚 Entrega disponível
-</p>
+<!-- PRODUTO 3 -->
+<div class="card">
+<div class="badge">🔥 PROMOÇÃO</div>
+<div class="img-box" onclick="abrirImagem(this)">
+<img src="https://i.ibb.co/7JXg72jW/short-compress-o-branca.png">
+</div>
+<div class="name">Short Branco Jiu Jitsu</div>
+<div class="price"><span class="old">R$87</span><br><span class="new">R$60</span></div>
+<div class="options">
+<select id="t3"><option value="">Tam</option><option>P</option><option>M</option><option>G</option></select>
+<input type="number" id="q3" placeholder="Qtd" min="1">
+</div>
+<button class="btn" onclick="comprar('Short Branco R$60','t3','q3')">Comprar</button>
+</div>
 
-<p style="font-size:14px; color:gray;">
-De <span style="text-decoration: line-through;">R$ 75,00</span>
-</p>
+<!-- PRODUTO 4 -->
+<div class="card">
+<div class="badge">🔥 PROMOÇÃO</div>
+<div class="img-box" onclick="abrirImagem(this)">
+<img src="https://i.ibb.co/RTfY1yYR/camisa-nasa.png">
+</div>
+<div class="name">Conjunto NASA Fitness</div>
+<div class="price"><span class="old">R$85</span><br><span class="new">R$60</span></div>
+<div class="options">
+<select id="t4"><option value="">Tam</option><option>P</option><option>M</option><option>G</option></select>
+<input type="number" id="q4" placeholder="Qtd" min="1">
+</div>
+<button class="btn" onclick="comprar('Conjunto NASA R$60','t4','q4')">Comprar</button>
+</div>
 
-<p style="font-size:30px; font-weight:bold; color:#25D366; margin:5px 0;">
-Por R$ 50,00
-</p>
+<!-- PRODUTO 5 (IRON GYM CORRIGIDO) -->
+<div class="card">
+<div class="badge">🔥 PROMOÇÃO</div>
+<div class="img-box" onclick="abrirImagem(this)">
+<img src="https://i.ibb.co/rf4Qs8m7/camisa-de-84.png">
+</div>
+<div class="name">Conjunto Academia Iron Gym</div>
+<div class="price"><span class="old">R$150</span><br><span class="new">R$100</span></div>
+<div class="options">
+<select id="t5"><option value="">Tam</option><option>P</option><option>M</option><option>G</option></select>
+<input type="number" id="q5" placeholder="Qtd" min="1">
+</div>
+<button class="btn" onclick="comprar('Iron Gym R$100','t5','q5')">Comprar</button>
+</div>
 
-<p id="contador" style="font-size:15px; color:red; font-weight:bold; margin-bottom:15px;">
-⏳ Oferta válida até hoje
-</p>
-
-<p style="font-size:14px; line-height:1.5;">
-Tecido respirável, ajuste perfeito e ideal para academia, corrida e dia a dia
-</p>
-
-<p style="font-size:14px; margin-bottom:20px;">
-✔️ Não esquenta<br>
-✔️ Secagem rápida<br>
-✔️ Ajuste no corpo
-</p>
-
-<button onclick="comprar()" style="font-weight:bold; font-size:18px;">
-💬 Falar no WhatsApp
-</button>
+<!-- PRODUTO 6 -->
+<div class="card">
+<div class="badge">🔥 PROMOÇÃO</div>
+<div class="img-box" onclick="abrirImagem(this)">
+<img src="https://i.ibb.co/Xfdxr988/short-red-bull.png">
+</div>
+<div class="name">short Red Bull</div>
+<div class="price"><span class="old">R$80</span><br><span class="new">R$53</span></div>
+<div class="options">
+<select id="t6"><option value="">Tam</option><option>P</option><option>M</option><option>G</option></select>
+<input type="number" id="q6" placeholder="Qtd" min="1">
+</div>
+<button class="btn" onclick="comprar('Red Bull R$51','t6','q6')">Comprar</button>
+</div>
 
 </div>
 
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="fecharImagem()">
+<img id="imgModal">
+</div>
+
 <script>
+function comprar(produto,tamanhoId,qtdId){
+    var tamanho=document.getElementById(tamanhoId).value;
+    var qtd=document.getElementById(qtdId).value;
 
-function comprar() {
-    let numero = "5598984291079";
-    let mensagem = "Olá! Vi o produto e gostaria de saber mais. Vocês fazem entrega ou posso retirar na loja?";
-    let link = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensagem);
-    window.open(link, "_blank");
+    if(tamanho==""){alert("Escolha o tamanho");return;}
+    if(qtd==""||qtd<=0){alert("Escolha a quantidade");return;}
+
+    var msg="Olá! Quero comprar:%0A";
+    msg+="Produto: "+produto+"%0A";
+    msg+="Tamanho: "+tamanho+"%0A";
+    msg+="Quantidade: "+qtd+"%0A%0A";
+    msg+="Bairro:%0ARua:%0ANúmero:%0AReferência:%0AEntrega ou retirada:";
+
+    window.open("https://wa.me/5598984291079?text="+msg,"_blank");
 }
 
-// CONTADOR REAL (ATÉ MEIA-NOITE)
-function atualizarContador() {
-    let agora = new Date();
-
-    let meiaNoite = new Date();
-    meiaNoite.setHours(23, 59, 59, 999);
-
-    let diferenca = meiaNoite - agora;
-
-    let horas = Math.floor(diferenca / (1000 * 60 * 60));
-    let minutos = Math.floor((diferenca / (1000 * 60)) % 60);
-    let segundos = Math.floor((diferenca / 1000) % 60);
-
-    document.getElementById("contador").innerText =
-        "⏳ Oferta do dia termina em: " +
-        horas + "h " + minutos + "m " + segundos + "s";
+function abrirImagem(el){
+    document.getElementById("modal").style.display="flex";
+    document.getElementById("imgModal").src=el.querySelector("img").src;
 }
 
-setInterval(atualizarContador, 1000);
-atualizarContador();
-
+function fecharImagem(){
+    document.getElementById("modal").style.display="none";
+}
 </script>
 
 </body>
